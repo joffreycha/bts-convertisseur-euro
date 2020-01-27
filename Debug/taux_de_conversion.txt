@@ -1,0 +1,16 @@
+0 __
+1.2301 dollar(s)_americain(s)
+340.75 drachme(s)_grecque(s)
+200.482 escudo(s)_portuguais
+2.20371 florin(s)_neerlandais
+40.3399 franc(s)_belge(s)
+6.55957 franc(s)_francais
+40.3399 franc(s)_luxembourgeois
+1936.27 lire(s)_italienne(s)
+0.787564 livre(s)_irlandaise(s)
+0.69055 livre(s)_sterling
+1.95583 mark(s)_allemand(s)
+5.94573 mark(s)_finlandais
+166.386 peseta(s)_espagnole(s)
+13.7603 schilling(s)_autrichien(s)
+136.84 yen(s)_japonais

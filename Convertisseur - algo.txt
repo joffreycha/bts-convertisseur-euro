@@ -1,0 +1,140 @@
+CONVERTISSEUR EURO
+
+Variables : fin,action,monnaie,tab[16],montant,euro : numerique
+	    devise[16] : chaine de caracteres
+	    fiche : fichier
+	    struture fiche
+		{
+		   nom[20] : chaine de caractères
+		   prenom[20] : chaine de caractères
+	 	   civilite[3] : chaine de caractères
+		   nmais : chaine de caractères
+		   adresserue[30] : chaine de caractères
+		   cp : entier
+		   adresseville[60] : chaine de caractères
+			}civil;
+
+DEBUT
+	Ouvrir(fiche.civil,mise à jour)
+	Afficher("Remplissez votre fiche d'identite");
+	Afficher("Civilite (Mr, Mme, Mlle) : ");
+	Saisir(civil.civilite);
+	Afficher("Nom : ");
+	Saisir(civil.nom);
+	Afficher("Prenom : ");
+	Saisir(civil.prenom);
+	Afficher("Numero de la maison : ");
+	Saisir(civil.nrue);
+	Afficher("Rue (mettre un tiret bas (_) pour les espaces) : ");
+	Saisir(civil.adresserue);
+	Afficher("Code postal : ");
+	Saisir(civil.cp);
+	Afficher("Ville : ");
+	Saisir(civil.adresseville);
+	Ecrire(fiche,"Civilite :" civil.civilite,"Nom :" civil.nom,"Prenom :" civil.prenom,"Numero de la maison :" civil.nmais,"Rue :" civil.adresserue,"Code postal :" civil.cp,"Ville :" civil.adresseville);
+	Fermer(fiche.civil)
+	
+	REPETER
+		fin <- 0
+		Afficher("Choississez une action a effectuer :
+			1/ Actualiser un taux de convertion
+			2/ Convertir une monnaie quelconque en euro
+			3/ Convertir de l'euro a une autre monnaie
+			4/ Quitter")
+
+		SUIVANT(action)faire
+			action=1 : 	REPETER
+						Afficher("Choississez une monnaie a actualiser :
+							1/  dollar americain
+							2/  drachme grecque
+							3/  escudo portuguais
+							4/  florin neerlendais
+							5/  franc belge
+							6/  franc francais
+							7/  franc luxembourgeois
+							8/  lire italienne
+							9/  livre irlandaise
+							10/ livre sterling
+							11/ mark allemand
+							12/ mark finlandais
+							13/ peseta espagnole
+							14/ schilling autrichien
+							15/ yen japonais
+							16/ retour")
+						Afficher("Choix : ")
+						Saisir(monnaie)
+						Si(monnaie > 0) AND (monnaie < 16)
+							alors 	Afficher ("Saisissez le nouveau taux de conversion : ")
+								Saisir(tab[monnaie])
+								Afficher("Le nouveau taux est maintenant fixé à : 1 EURO =",tab[monnaie],devise[monnaie])
+							sinon Si(monnaie = 16)
+								alors fin <- 1
+								sinon Afficher("Erreur de saisie")
+							    Finsi
+						Finsi
+					JUSQU'A(fin = 1)
+			action=2 : 	REPETER
+						Afficher("Choisissez la monnaie que vous souhaitez convertir en euro :
+							1/  dollar americain
+							2/  drachme grecque
+							3/  escudo portuguais
+							4/  florin neerlendais
+							5/  franc belge
+							6/  franc francais
+							7/  franc luxembourgeois
+							8/  lire italienne
+							9/  livre irlandaise
+							10/ livre sterling
+							11/ mark allemand
+							12/ mark finlandais
+							13/ peseta espagnole
+							14/ schilling autrichien
+							15/ yen japonais
+							16/ MENU PRINCIPAL")
+						Saisir(monnaie)
+						Si(monnaie > 0) AND (monnaie < 16)
+							alors 	Afficher("Veuillez saisir le montant a convertir")
+								Saisir(montant)
+								euro <- montant*tab[monnaie]
+								Afficher(montant,devise[monnaie] "=" euro "euro(s)")
+							sinon Si(monnaie = 16)
+								alors fin <- 1
+								sinon Afficher("Erreur de saisie")
+					JUSQU'A(fin = 1)
+
+			action=3 : 	REPETER
+						Afficher("Choisissez en quelle devise vous souhaitez convertir votre montant :
+							1/  dollar americain
+							2/  drachme grecque
+							3/  escudo portuguais
+							4/  florin neerlendais
+							5/  franc belge
+							6/  franc francais
+							7/  franc luxembourgeois
+							8/  lire italienne
+							9/  livre irlandaise
+							10/ livre sterling
+							11/ mark allemand
+							12/ mark finlandais
+							13/ peseta espagnole
+							14/ schilling autrichien
+							15/ yen japonais
+							16/ MENU PRINCIPAL")
+						Saisir(monnaie)
+						Si(monnaie > 0) AND (monnaie < 16)
+							alors 	Afficher("Veuillez saisir le montant (en euros) a convertir")
+								Saisir(euro)
+								montant <- euro/tab[monnaie]
+								Afficher(euro "euro(s) =",montant,devise[monnaie])
+							sinon Si(monnaie = 16)
+								alors fin <- 1
+								sinon Afficher("Erreur de saisie")
+							      FINSI
+						FINSI
+					JUSQU'A(fin = 1)
+			action=4 : fin <- 2
+	JUSQU'A(fin = 2)
+	Ouvrir(fiche.civil,mise à jour)
+	Ecrire(fiche,"==============================================")
+	Fermer(fiche.civil)
+FIN
